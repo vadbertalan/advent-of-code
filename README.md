@@ -6,8 +6,14 @@ Hello and welcome! In this repo I gather all my solutions to all the AoC edition
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  Advent of Code - 198/550 ⭐
+  Advent of Code - 201/552 ⭐
 </h1>
+<h1 align="center">
+  2026 - 2 ⭐ - Go
+</h1>
+<a href="2026/01-things/01_test.go">
+  <img src=".aoc_tiles/tiles/2026/01.png" width="161px">
+</a>
 <h1 align="center">
   2025 - 24 ⭐ - 
 </h1>
@@ -342,7 +348,7 @@ Hello and welcome! In this repo I gather all my solutions to all the AoC edition
   <img src=".aoc_tiles/tiles/2021/21.png" width="161px">
 </a>
 <h1 align="center">
-  2020 - 6 ⭐ - Go
+  2020 - 7 ⭐ - 
 </h1>
 <a href="2020/1sum/1.go">
   <img src=".aoc_tiles/tiles/2020/01.png" width="161px">
@@ -352,6 +358,54 @@ Hello and welcome! In this repo I gather all my solutions to all the AoC edition
 </a>
 <a href="2020/03/3.go">
   <img src=".aoc_tiles/tiles/2020/03.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/04.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/05.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/06.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/07.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/08.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/09.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/10.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/11.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/12.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/13.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/14.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/15.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/16.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/17.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2020/18.png" width="161px">
+</a>
+<a href="2020/19/19.test.ts">
+  <img src=".aoc_tiles/tiles/2020/19.png" width="161px">
 </a>
 <!-- AOC TILES END -->
 
