@@ -2,6 +2,8 @@
 
 Hello and welcome! In this repo I gather all my solutions to all the AoC editions.
 
+**Private leaderboard join code:** `1714130-32715925`
+
 [[_TOC_]] 
 
 <!-- AOC TILES BEGIN -->
