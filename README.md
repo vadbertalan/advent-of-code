@@ -489,11 +489,11 @@ This utility generates a Go test file for a specific Advent of Code challenge da
 
 #### Usage:
 
-`go run utils/gen/gentest.go <year> <day> <first_example_answer> <second_example_answer> <first_answer> <second_answer>`
+`go run utils-go/gen/gentest.go <year> <day> <first_example_answer> <second_example_answer> <first_answer> <second_answer>`
 
 #### Example of usage:
 
-`go run utils/gen/gentest.go 2023 01 123 456 12345 67890`
+`go run utils-go/gen/gentest.go 2023 01 123 456 12345 67890`
 
 The generated test file will be created in a directory named after the specified year, with the filename format `<day>\_test.go`. The test file will contain the provided answers embedded in a template.
 

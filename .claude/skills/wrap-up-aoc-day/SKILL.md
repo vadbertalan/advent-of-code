@@ -1,0 +1,100 @@
+---
+name: wrap-up-aoc-day
+description: Wrap up a finished Advent of Code day in this repo before committing — clean debug leftovers, generate the answer test via gentest, add "Your puzzle answer was X." comments, run CI-equivalent checks, check SUMMARY.md and folder name, prep aoc-tiles, review the solution for learning, then offer to commit and push to both remotes. Use when the user says "wrap up day N", "/wrap-up-aoc-day", or finished a day's solution.
+argument-hint: "[year] [day]   (default: newest day folder with uncommitted changes)"
+---
+
+# Wrap up AoC day
+
+Goal: day is commit-ready for **both** remotes (GitLab `origin` runs CI on every push, GitHub `origin2` on master). Final report is **short and scannable**.
+
+Helper scripts live in `.claude/skills/wrap-up-aoc-day/scripts/` (run from repo root):
+
+| Script | Does | Network |
+|---|---|---|
+| `fetch_puzzle.sh <year> <day>` | Caches puzzle page to `.aoc_tiles/cache/puzzleYYYY-DD.{html,txt}`, prints real answers | ≤1 request, only on cache miss |
+| `preflight.sh <day-dir>` | Offline CI/convention checks → `PASS/WARN/FAIL` lines | none (Go proxy only if needed) |
+| `prep_tiles.sh <year> <day>` | Makes aoc-tiles hook fetch only current year, forces refresh if stale | none |
+
+## Hard rules
+
+- **adventofcode.com token is monitored.** Only `fetch_puzzle.sh` may hit it, at most once per run. Never curl AoC yourself, never re-run the fetch to "retry", never fetch inputs. If it fails → stop that step, report.
+- Never print `$AOC_SESSION` or the cookie file.
+- Commit/push only after user says yes.
+- Don't remove the user's own prose comments, the ASCII `Part 1/2` banners, the URL header, or existing answer comments.
+- Don't "fix" intentional duplication between `First()` and `Second()` — each is standalone by design.
+
+## Steps
+
+### 1. Locate day
+Args `year day`, else newest `YYYY/NN*` dir with changes in `git status`. Main file `NN.go` (unpadded, e.g. `2.go`), test `0N_test.go`. If solution is TS (`N.ts`), use `npm run gen-test` instead of Go gentest; rest same.
+
+### 2. Answers (one fetch)
+`scripts/fetch_puzzle.sh YEAR DAY` → `answer1`, `answer2`.
+- Example answers: read the `.txt`. Usually last bold code (`` `**X**` ``) of the part's example paragraph. Cross-check by running the solution on `N.exin` (`go run N.go` in day dir = example input). Mismatch → ask user, don't guess.
+- Also confirm real answers: `go run N.go -r`. Mismatch with page → **FAIL**, tell user (solution likely changed after submitting, or returns wrong value, e.g. result reset in loop).
+
+### 3. Code cleanup
+- Remove commented-out **code** lines (`// fmt.Println(x)`, `// x := ...`, dead blocks). `preflight.sh` lists candidates; judge each. Keep explanatory comments.
+- Live debug `fmt.Print*` inside `First`/`Second`: **don't delete** — list them (they slow tests, may hint at bugs). Delete only if user agrees.
+- Report every removal as `file:line  removed: <code>`.
+
+### 4. Answer comments
+After `First()` closing brace (before Part 2 banner) and after `Second()` (before `main`):
+```go
+// Your puzzle answer was 30132480.
+```
+Skip a slot if it already contains `Your puzzle answer was`. If user's own comment sits there, keep it and put the answer line **below** it. Value must equal page answer exactly.
+
+### 5. Test
+```bash
+go run utils-go/gen/gentest.go YEAR DD EX1 EX2 REAL1 REAL2
+```
+(`DD` zero-padded; run from repo root.) Then `gofmt -w` the generated test (template has trailing whitespace). Existing test file → regenerate only if values differ.
+Tests use only `N.exin`; if part 2 needs `N.exin2`, tell user the example-2 test will fail and ask which value to use.
+
+### 6. Preflight
+`scripts/preflight.sh YEAR/NN-name`. Fix every FAIL that is code-side (unused imports, vet, missing go.mod module via `go mod tidy`, plaintext `.in`). Re-run once after fixes. If shared code changed (`utils-go/*`, `utils-ts/*`, root `*.ts`), CI = full `go test ./...` + `npm test` — preflight runs both when relevant; also check callers in other days still compile (go test ./... covers Go).
+
+### 7. Notes & naming
+- `SUMMARY.md` row empty → **remind** (don't fill; it's the user's notes). Optionally suggest values for "Programming method, theme" based on code.
+- Folder still `NN` → suggest 1–3 slugs from puzzle title/theme, style like `02-roygvb`, `01-things`, `09-red-green-tiles`. Rename (`mv`) only on yes; nothing in code depends on name.
+
+### 8. Tiles
+`scripts/prep_tiles.sh YEAR DAY`. Tiles are made by the **post-commit** aoc-tiles hook which **amends** the commit (README + `.aoc_tiles/tiles/YYYY/DD.png`). So: commit hash changes after the hook; push only after the hook finished. If hook not installed (`.git/hooks/post-commit` missing) → tell user `pre-commit install --hook-type post-commit`.
+
+### 9. Learning review
+Read `First`/`Second` with the puzzle text. Give **max 3** points, most impactful first, each ≤2 lines: what → why (Big-O / allocations / data structure) → sketch. Focus: algorithmic complexity, better data structure (array vs map for small fixed key sets, heap vs sort, bitsets, prefix sums, two pointers), memory/allocations (`string(char)` per rune, map in hot loop, `strings.Split` vs index scan), closed-form/math shortcuts, Go idioms that matter for speed. Skip style nits, naming, First/Second duplication, error handling. Nothing impactful → say "solid, nothing big".
+Optional when helpful: measure with `go test -run Test -count=1 -v ./YEAR/NN-x/` timings.
+
+### 10. Commit (ask first)
+Propose message in repo style: `feat: solve day N` (history: `feat: solve day 1`, `feat(2020,19): half solve` for past years). Then on yes:
+```bash
+git add YEAR/NN-name YEAR/SUMMARY.md
+git commit -m "feat: solve day N"
+git push origin master && git push origin2 master
+```
+- No `Co-Authored-By` or other AI attribution in the message.
+- Use plain `git add`/`git commit` (no `--no-verify`, no plumbing) so the git-crypt clean filter encrypts `.in` and post-commit tiles hook runs.
+- After commit: verify `git show HEAD:YEAR/NN-name/N.in | head -c 9` is `\0GITCRYPT`; verify tile PNG + README in `git show --stat HEAD`.
+- Add `.claude/` only if user wants the skill committed.
+
+## Report format (keep it this short)
+
+```
+## Day N wrap-up — YEAR/NN-name
+
+✅ Ready / ❌ Blocked (n issues)
+
+**Answers** p1 X ✅  p2 Y ✅   examples a / b
+**Changed** removed 2 commented lines (1.go:37, 1.go:52) · answer comments added · 02_test.go generated
+**Checks** tests ✅ vet ✅ git-crypt ✅ go.mod ✅ tiles ✅
+**⚠ You** SUMMARY day N empty · rename `02` → `02-roygvb`? · debug prints 2.go:53,117
+
+**Learn**
+1. <title> — <why, Big-O> → <sketch>
+2. ...
+
+Commit `feat: solve day N` and push to origin + origin2?
+```
+Only list lines that have content; no extra prose.

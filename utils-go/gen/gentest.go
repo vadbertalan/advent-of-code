@@ -29,7 +29,7 @@ func getExampleInputLines() []string {
 
 func TestFirst(t *testing.T) {
 	expected := "{{.FirstAnswer}}"
-	
+
 	lines := getInputLines()
 	result := First(lines)
 
@@ -40,7 +40,7 @@ func TestFirst(t *testing.T) {
 
 func TestFirstWithExampleInput(t *testing.T) {
 	expected := "{{.FirstAnswerExample}}"
-	
+
 	lines := getExampleInputLines()
 	result := First(lines)
 
@@ -51,7 +51,7 @@ func TestFirstWithExampleInput(t *testing.T) {
 
 func TestSecond(t *testing.T) {
 	expected := "{{.SecondAnswer}}"
-	
+
 	lines := getInputLines()
 	result := Second(lines)
 
@@ -62,7 +62,7 @@ func TestSecond(t *testing.T) {
 
 func TestSecondWithExampleInput(t *testing.T) {
 	expected := "{{.SecondAnswerExample}}"
-	
+
 	lines := getExampleInputLines()
 	result := Second(lines)
 
