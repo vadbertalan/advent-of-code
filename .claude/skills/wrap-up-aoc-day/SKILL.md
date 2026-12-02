@@ -68,10 +68,10 @@ Read `First`/`Second` with the puzzle text. Give **max 3** points, most impactfu
 Optional when helpful: measure with `go test -run Test -count=1 -v ./YEAR/NN-x/` timings.
 
 ### 10. Commit (ask first)
-Propose message in repo style: `feat: solve day N` (history: `feat: solve day 1`, `feat(2020,19): half solve` for past years). Then on yes:
+Propose message with the year as scope: `feat(YEAR): solve day N` (e.g. `feat(2026): solve day 2`; partial: `feat(YEAR): half solve day N`). Then on yes:
 ```bash
 git add YEAR/NN-name YEAR/SUMMARY.md
-git commit -m "feat: solve day N"
+git commit -m "feat(YEAR): solve day N"
 git push origin master && git push origin2 master
 ```
 - No `Co-Authored-By` or other AI attribution in the message.
@@ -95,6 +95,6 @@ git push origin master && git push origin2 master
 1. <title> — <why, Big-O> → <sketch>
 2. ...
 
-Commit `feat: solve day N` and push to origin + origin2?
+Commit `feat(YEAR): solve day N` and push to origin + origin2?
 ```
 Only list lines that have content; no extra prose.
