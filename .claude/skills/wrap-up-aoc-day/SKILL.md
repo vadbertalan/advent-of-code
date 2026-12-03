@@ -64,7 +64,11 @@ Tests use only `N.exin`; if part 2 needs `N.exin2`, tell user the example-2 test
 `scripts/prep_tiles.sh YEAR DAY`. Tiles are made by the **post-commit** aoc-tiles hook which **amends** the commit (README + `.aoc_tiles/tiles/YYYY/DD.png`). So: commit hash changes after the hook; push only after the hook finished. If hook not installed (`.git/hooks/post-commit` missing) → tell user `pre-commit install --hook-type post-commit`.
 
 ### 9. Learning review
-Read `First`/`Second` with the puzzle text. Give **max 3** points, most impactful first, each ≤2 lines: what → why (Big-O / allocations / data structure) → sketch. Focus: algorithmic complexity, better data structure (array vs map for small fixed key sets, heap vs sort, bitsets, prefix sums, two pointers), memory/allocations (`string(char)` per rune, map in hot loop, `strings.Split` vs index scan), closed-form/math shortcuts, Go idioms that matter for speed. Skip style nits, naming, First/Second duplication, error handling. Nothing impactful → say "solid, nothing big".
+Read `First`/`Second` with the puzzle text.
+
+**Complexity first.** For each part state current time + space Big-O. Define variables (e.g. `n` = input chars, `L` = lines, `k` = distinct keys/colors, `W×H` = grid). Name the dominant term (which loop / structure causes it). Count extra space only (exclude input lines). Hidden costs count: map ops ~O(1) amortized with big constants, `append` growth, `strings.Split`/`Sprintf` allocations, recursion depth, BFS queue/visited size.
+
+Then give **max 3** improvement points. Every point **must** state its complexity as `current → proposed` (time and space), even when Big-O is unchanged (then name the constant-factor/allocation win). Most impactful first, each ≤2 lines: what → complexity change → why → sketch. Focus: algorithmic complexity, better data structure (array vs map for small fixed key sets, heap vs sort, bitsets, prefix sums, two pointers), memory/allocations (`string(char)` per rune, map in hot loop, `strings.Split` vs index scan), closed-form/math shortcuts, Go idioms that matter for speed. Skip style nits, naming, First/Second duplication, error handling. Nothing impactful → say "solid, nothing big".
 Optional when helpful: measure with `go test -run Test -count=1 -v ./YEAR/NN-x/` timings.
 
 ### 10. Commit (ask first)
@@ -91,8 +95,12 @@ git push origin master && git push origin2 master
 **Checks** tests ✅ vet ✅ git-crypt ✅ go.mod ✅ tiles ✅
 **⚠ You** SUMMARY day N empty · rename `02` → `02-roygvb`? · debug prints 2.go:53,117
 
+**Complexity** (n = …, k = …)
+p1 time O(…) · space O(…) — dominated by <loop/structure>
+p2 time O(…) · space O(…) — dominated by <loop/structure>
+
 **Learn**
-1. <title> — <why, Big-O> → <sketch>
+1. <title> — time O(a)→O(b), space O(c)→O(d) — <why> → <sketch>
 2. ...
 
 Commit `feat(YEAR): solve day N` and push to origin + origin2?
