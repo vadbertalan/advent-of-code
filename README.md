@@ -8,16 +8,19 @@ Hello and welcome! In this repo I gather all my solutions to all the AoC edition
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  Advent of Code - 203/554 ⭐
+  Advent of Code - 205/556 ⭐
 </h1>
 <h1 align="center">
-  2026 - 4 ⭐ - Go
+  2026 - 6 ⭐ - Go
 </h1>
 <a href="2026/01-things/01_test.go">
   <img src=".aoc_tiles/tiles/2026/01.png" width="161px">
 </a>
 <a href="2026/02-roygvb/02_test.go">
   <img src=".aoc_tiles/tiles/2026/02.png" width="161px">
+</a>
+<a href="2026/03-tree-squares/03_test.go">
+  <img src=".aoc_tiles/tiles/2026/03.png" width="161px">
 </a>
 <h1 align="center">
   2025 - 24 ⭐ - 
