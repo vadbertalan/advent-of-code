@@ -8,7 +8,7 @@ Hello and welcome! In this repo I gather all my solutions to all the AoC edition
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  Advent of Code - 205/556 ⭐
+  Advent of Code - 205/558 ⭐
 </h1>
 <h1 align="center">
   2026 - 6 ⭐ - Go

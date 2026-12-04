@@ -36,6 +36,7 @@ Args `year day`, else newest `YYYY/NN*` dir with changes in `git status`. Main f
 
 ### 3. Code cleanup
 - Remove commented-out **code** lines (`// fmt.Println(x)`, `// x := ...`, dead blocks). `preflight.sh` lists candidates; judge each. Keep explanatory comments.
+- Remove unused types (`preflight.sh` "unused types", from staticcheck U1000), incl. template aliases like `type coord = coordinate.Coord` / `type mat = matrix.Matrix[string]`. Then drop imports only those types used (`aoc/utils-go/coordinate`, `aoc/utils-go/matrix`); `go vet` must pass after.
 - Live debug `fmt.Print*` inside `First`/`Second`: **don't delete** — list them (they slow tests, may hint at bugs). Delete only if user agrees.
 - Report every removal as `file:line  removed: <code>`.
 

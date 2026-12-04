@@ -43,7 +43,12 @@ if [[ -n "$gofiles" ]]; then
   unf=$(gofmt -l $gofiles); [[ -z "$unf" ]] && pass "gofmt" || warn "gofmt: $unf (run gofmt -w; CI doesn't check)"
   out=$(go vet "./$dir/" 2>&1) && pass "go vet" || fail "go vet: $(head -5 <<<"$out")"
   if command -v staticcheck >/dev/null; then
-    out=$(staticcheck "./$dir/" 2>&1 | grep -vE "type (coord|mat) is unused"); [[ -z "$out" ]] && pass "staticcheck" || warn "staticcheck: $(head -8 <<<"$out")"
+    out=$(staticcheck "./$dir/" 2>&1)
+    types=$(grep -E 'type [A-Za-z0-9_]+ is unused' <<<"$out")
+    rest=$(grep -vE 'type [A-Za-z0-9_]+ is unused' <<<"$out" | grep .)
+    [[ -z "$types" ]] && pass "unused types: none" \
+      || warn "unused types (remove + drop imports only they used):"$'\n'"$(sed 's/^/      /' <<<"$types")"
+    [[ -z "$rest" ]] && pass "staticcheck" || warn "staticcheck: $(head -8 <<<"$rest")"
   fi
   # aocDay const must match folder day
   grep -qE "const aocDay int = ${day}\b" "$dir"/*.go && pass "aocDay const = $day" || fail "aocDay const != $day"
