@@ -4,8 +4,6 @@ package main
 
 import (
 	"aoc/utils-go"
-	"aoc/utils-go/coordinate"
-	"aoc/utils-go/matrix"
 	"fmt"
 	"strconv"
 	"time"
@@ -14,9 +12,6 @@ import (
 )
 
 const aocDay int = 1
-
-type coord = coordinate.Coord
-type mat = matrix.Matrix[string]
 
 //  ____            _     _
 // |  _ \ __ _ _ __| |_  / |

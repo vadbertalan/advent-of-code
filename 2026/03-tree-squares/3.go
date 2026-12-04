@@ -14,7 +14,6 @@ import (
 const aocDay int = 3
 
 type coord = coordinate.Coord
-type mat = matrix.Matrix[string]
 
 //  ____            _     _
 // |  _ \ __ _ _ __| |_  / |
