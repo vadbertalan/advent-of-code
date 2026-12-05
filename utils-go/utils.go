@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -286,6 +287,16 @@ func RemoveItemFromArray[T comparable](arr []T, item T) []T {
 	return arr
 }
 
+func RemoveItemFromArrayAll[T comparable](arr []T, item T) []T {
+	arrCopy := []T{}
+	for i := 0; i < len(arr); i++ {
+		if arr[i] != item {
+			arrCopy = append(arrCopy, arr[i])
+		}
+	}
+	return arrCopy
+}
+
 func Sum(arr []int) (sum int) {
 	for _, v := range arr {
 		sum += v
@@ -363,4 +374,24 @@ func Atoi(s string) int {
 		panic(err)
 	}
 	return i
+}
+
+func StrToArray(s string) []string {
+	return strings.Split(s, "")
+}
+
+func GetDigits(n int) []int {
+	if n == 0 {
+		return []int{0}
+	}
+
+	ret := []int{}
+
+	for n != 0 {
+		ret = append(ret, n%10)
+		n /= 10
+	}
+
+	slices.Reverse(ret)
+	return ret
 }

@@ -215,3 +215,89 @@ func TestCloneMatrix(t *testing.T) {
 		}
 	}
 }
+
+func TestRemoveItemFromArrayAll(t *testing.T) {
+	intTests := []struct {
+		input    []int
+		item     int
+		expected []int
+	}{
+		{[]int{1, 2, 3, 2, 4}, 2, []int{1, 3, 4}},
+		{[]int{1, 1, 1}, 1, []int{}},
+		{[]int{1, 2, 3}, 4, []int{1, 2, 3}},
+		{[]int{}, 1, []int{}},
+		{[]int{5}, 5, []int{}},
+	}
+
+	for _, test := range intTests {
+		result := RemoveItemFromArrayAll(test.input, test.item)
+		if len(result) == 0 && len(test.expected) == 0 {
+			continue
+		}
+		if !reflect.DeepEqual(result, test.expected) {
+			t.Errorf("RemoveItemFromArrayAll(%v, %d) = %v; want %v", test.input, test.item, result, test.expected)
+		}
+	}
+
+	stringTests := []struct {
+		input    []string
+		item     string
+		expected []string
+	}{
+		{[]string{"a", "b", "a", "c"}, "a", []string{"b", "c"}},
+		{[]string{"x", "x"}, "x", []string{}},
+		{[]string{"a", "b"}, "c", []string{"a", "b"}},
+	}
+
+	for _, test := range stringTests {
+		result := RemoveItemFromArrayAll(test.input, test.item)
+		if len(result) == 0 && len(test.expected) == 0 {
+			continue
+		}
+		if !reflect.DeepEqual(result, test.expected) {
+			t.Errorf("RemoveItemFromArrayAll(%v, %q) = %v; want %v", test.input, test.item, result, test.expected)
+		}
+	}
+}
+
+func TestStrToArray(t *testing.T) {
+	tests := []struct {
+		input    string
+		expected []string
+	}{
+		{"abc", []string{"a", "b", "c"}},
+		{"a", []string{"a"}},
+		{"", []string{}},
+		{"a b", []string{"a", " ", "b"}},
+		{"1,2", []string{"1", ",", "2"}},
+		{"áé€", []string{"á", "é", "€"}}, // splits by rune, not byte
+	}
+
+	for _, test := range tests {
+		result := StrToArray(test.input)
+		if !reflect.DeepEqual(result, test.expected) {
+			t.Errorf("StrToArray(%q) = %q; want %q", test.input, result, test.expected)
+		}
+	}
+}
+
+func TestGetDigits(t *testing.T) {
+	tests := []struct {
+		input    int
+		expected []int
+	}{
+		{0, []int{0}},
+		{7, []int{7}},
+		{10, []int{1, 0}},
+		{123, []int{1, 2, 3}},
+		{1002, []int{1, 0, 0, 2}},
+		{9876543210, []int{9, 8, 7, 6, 5, 4, 3, 2, 1, 0}},
+	}
+
+	for _, test := range tests {
+		result := GetDigits(test.input)
+		if !reflect.DeepEqual(result, test.expected) {
+			t.Errorf("GetDigits(%d) = %v; want %v", test.input, result, test.expected)
+		}
+	}
+}
