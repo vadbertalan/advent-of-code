@@ -4,7 +4,7 @@
 | 02  | colors - roygbv          | 55 min      | greedy, array index overlap, min/max   | easy            |           |
 | 03  | square finding in forest | 1h 25m      | matrix, index karate, geometry, square | easy with trick |           |
 | 04  |                          |             |                                        |                 |           |
-| 05  |                          |             |                                        |                 |           |
+| 05  | buttons on microwave     | 3h 55m      | backtracking, recursion, cache, oop    | medium          |           |
 | 06  |                          |             |                                        |                 |           |
 | 07  |                          |             |                                        |                 |           |
 | 08  |                          |             |                                        |                 |           |
