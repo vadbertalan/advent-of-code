@@ -24,6 +24,9 @@ jobs:
         with:
           go-version: 1.27.4
 
+      - name: Install z3
+        run: sudo apt-get update && sudo apt-get install -y z3
+
       - name: Install dependencies
         run: go mod tidy
 

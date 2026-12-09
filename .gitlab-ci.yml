@@ -17,6 +17,7 @@ go-test:
   stage: test
   image: golang:latest
   script:
+    - apt-get install -y z3
     - go test ./...
 
 ts-test:
