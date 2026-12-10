@@ -56,3 +56,20 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+  # Swift is preinstalled on the runner
+  swift-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unlock Secrets
+        uses: ./.github/actions/unlock-secrets
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+
+      - name: Run tests
+        run: ./testswift.sh

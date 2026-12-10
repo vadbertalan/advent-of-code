@@ -27,3 +27,10 @@ ts-test:
   script:
     - npm ci
     - npm test
+
+swift-test:
+  <<: *unlock-secrets
+  stage: test
+  image: swift:latest
+  script:
+    - ./testswift.sh

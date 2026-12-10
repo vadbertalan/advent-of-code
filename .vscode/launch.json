@@ -11,6 +11,15 @@
 			"mode": "auto",
 			"program": "${fileDirname}",
 			// "args": ["-r"]
+		},
+		{
+			"name": "Launch Package (Swift)",
+			"type": "swift",
+			"request": "launch",
+			"program": "${workspaceFolder}/.build/debug-day",
+			"cwd": "${fileDirname}",
+			"preLaunchTask": "Build Swift day for debugging",
+			// "args": ["-r"]
 		}
 	]
 }

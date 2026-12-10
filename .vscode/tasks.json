@@ -1,0 +1,24 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Swift day for debugging",
+			"type": "process",
+			"command": "${workspaceFolder}/runswift.sh",
+			"args": ["--debug-build", "${file}"],
+			"presentation": { "reveal": "silent" },
+			"problemMatcher": {
+				"owner": "swift",
+				"fileLocation": "absolute",
+				"pattern": {
+					"regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"message": 5
+				}
+			}
+		}
+	]
+}

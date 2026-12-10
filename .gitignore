@@ -2,3 +2,5 @@
 .aoc_tiles/*
 !.aoc_tiles/tiles/
 node_modules
+.build
+.swiftpm

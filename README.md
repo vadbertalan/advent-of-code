@@ -523,6 +523,103 @@ This utility generates a Go test file for a specific Advent of Code challenge da
 
 The generated test file will be created in a directory named after the specified year, with the filename format `<day>\_test.go`. The test file will contain the provided answers embedded in a template.
 
+## Solving with Swift
+
+Works the same way as [solving with Go](#solving-with-go).
+
+| Go | Swift |
+|---|---|
+| `./solvego.sh -y 2023 -d 1` | `./solveswift.sh -y 2023 -d 1` |
+| `go run 25.go -r` | `../../runswift.sh 25.swift -r` |
+| `go run utils-go/gen/gentest.go ...` | `swift utils-swift/gen/gentest.swift ...` |
+| `go test .` | `../../testswift.sh .` |
+| `go test ./...` | `./testswift.sh` |
+
+### Prerequisites
+
+Install Xcode (or on Linux, Swift from https://www.swift.org/install). For VS Code: `code --install-extension swiftlang.swift-vscode`.
+
+The personalized input files have to be [unencrypted](#unencrypting-the-personalized-input-files) here too.
+
+### Start to solve a day's exercise
+
+You can setup an initial workspace for Swift for the current day by running `./solveswift.sh` and then navigate into the created directory.
+
+#### Example Usage of `solveswift.sh`
+
+To set up the workspace for a specific year and day, you can use the following command:
+
+```sh
+./solveswift.sh -y 2023 -d 1
+```
+
+If you want to set up the workspace for the current year and day, simply run (works only if the month is December):
+
+```sh
+./solveswift.sh
+```
+
+The `User-Agent` sent to AoC is `aoc-solveswift`, set `AOC_USER_AGENT` to send something else.
+
+### Running with the framework
+
+The flags are the same as in Go:
+
+- `-r`: Use the real personalized input file (`XX.in`). By default (if you omit this flag), the example provided in the AoC problem description is used.
+- `-e2`, `-e3`, ..., `-eN`: Use example input number 2, 3, ..., N (`XX.exin2`, `XX.exin3`, ..., `XX.exinN`). As in Go, raise the parameter of `getInputFileExt(1)` in `main` to N first.
+
+#### Example Usage
+
+From the directory of the day, to run the solution against the real input file:
+
+```sh
+../../runswift.sh 25.swift -r
+```
+
+To run the solution against the second example input file:
+
+```sh
+../../runswift.sh 25.swift -e2
+```
+
+To run the solution against the default example input file:
+
+```sh
+../../runswift.sh 25.swift
+```
+
+To debug in VS Code, open the file of the day and start `Launch Package (Swift)`.
+
+### Result-test generation
+
+#### Usage:
+
+`swift utils-swift/gen/gentest.swift <year> <day> <first_example_answer> <second_example_answer> <first_answer> <second_answer>`
+
+#### Example of usage:
+
+`swift utils-swift/gen/gentest.swift 2023 01 123 456 12345 67890`
+
+The generated test file will be created in the directory of the day, with the filename format `<day>_test.swift`.
+
+### Utils
+
+`import Utils` gives everything that `utils-go` has, with the same names, but starting with a lowercase letter: `utils.SplitIn2(a, b)` is `splitIn2(a, b)`, `m.At(c)` is `m.at(c)`. What differs:
+
+| Go | Swift |
+|---|---|
+| `utils.Min`, `utils.Max`, `utils.Abs` | built in: `min`, `max`, `abs` |
+| `collections.NewSet[int]()`, `collections.NewSetFromArray(arr)` | `Set<Int>()`, `Set(arr)` |
+| `collections.NewQueue[int]()`, `graph.NewUGraph[int]()` | `Queue<Int>()`, `UGraph<Int>()` |
+| `heapq.NewPQWithItems(items, less)` | `PQ(items, less)` |
+| `direction.Up` | `Direction.up` |
+| `coordinate.Coord{Row: 1, Col: 2}` | `Coord(row: 1, col: 2)` |
+| `g.ToDOT(graph.RankDir("LR"))` | `g.toDOT(.rankDir("LR"))` |
+| `s[i]`, `s[a:b]` on strings | `s[i]`, `s[a..<b]` |
+| `strings.Split(s, ",")` | `s.components(separatedBy: ",")` (`s.split` drops empty parts) |
+
+Everything except graphs and tree nodes is a value in Swift: assigning or passing one copies it. For a function to change a set, map or matrix of the caller, the parameter has to be `inout`.
+
 ## Solving with TypeScript
 
 ### Prerequisites

@@ -27,7 +27,7 @@ Helper scripts live in `.claude/skills/wrap-up-aoc-day/scripts/` (run from repo 
 ## Steps
 
 ### 1. Locate day
-Args `year day`, else newest `YYYY/NN*` dir with changes in `git status`. Main file `NN.go` (unpadded, e.g. `2.go`), test `0N_test.go`. If solution is TS (`N.ts`), use `npm run gen-test` instead of Go gentest; rest same.
+Args `year day`, else newest `YYYY/NN*` dir with changes in `git status`. Main file `NN.go` (unpadded, e.g. `2.go`), test `0N_test.go`. If solution is TS (`N.ts`), use `npm run gen-test` instead of Go gentest; rest same. If it is Swift (`N.swift`), see [Swift days](#swift-days).
 
 ### 2. Answers (one fetch)
 `scripts/fetch_puzzle.sh YEAR DAY` → `answer1`, `answer2`.
@@ -55,11 +55,11 @@ go run utils-go/gen/gentest.go YEAR DD EX1 EX2 REAL1 REAL2
 Tests use only `N.exin`; if part 2 needs `N.exin2`, tell user the example-2 test will fail and ask which value to use.
 
 ### 6. Preflight
-`scripts/preflight.sh YEAR/NN-name`. Fix every FAIL that is code-side (unused imports, vet, missing go.mod module via `go mod tidy`, plaintext `.in`). Re-run once after fixes. If shared code changed (`utils-go/*`, `utils-ts/*`, root `*.ts`), CI = full `go test ./...` + `npm test` — preflight runs both when relevant; also check callers in other days still compile (go test ./... covers Go).
+`scripts/preflight.sh YEAR/NN-name`. Fix every FAIL that is code-side (unused imports, vet, missing go.mod module via `go mod tidy`, plaintext `.in`). Re-run once after fixes. If shared code changed (`utils-go/*`, `utils-ts/*`, `utils-swift/*`, root `*.ts`), CI = full `go test ./...` + `npm test` + `./testswift.sh` — preflight runs them when relevant; also check callers in other days still compile (go test ./... covers Go).
 
 ### 7. Notes & naming
 - `SUMMARY.md` row empty → **remind** (don't fill; it's the user's notes). Optionally suggest values for "Programming method, theme" based on code.
-- Folder still `NN` → suggest 1–3 slugs from puzzle title/theme, style like `02-roygvb`, `01-things`, `09-red-green-tiles`. Rename (`mv`) only on yes; nothing in code depends on name.
+- Folder still `NN` → suggest 1–3 slugs from puzzle title/theme, style like `02-roygvb`, `01-things`, `09-red-green-tiles`. Rename (`mv`) only on yes; nothing in code depends on name (Swift: run `utils-swift/gen/syncdays.sh` after).
 
 ### 8. Tiles
 `scripts/prep_tiles.sh YEAR DAY`. Tiles are made by the **post-commit** aoc-tiles hook which **amends** the commit (README + `.aoc_tiles/tiles/YYYY/DD.png`). So: commit hash changes after the hook; push only after the hook finished. If hook not installed (`.git/hooks/post-commit` missing) → tell user `pre-commit install --hook-type post-commit`.
@@ -83,6 +83,19 @@ git push origin master && git push origin2 master
 - Use plain `git add`/`git commit` (no `--no-verify`, no plumbing) so the git-crypt clean filter encrypts `.in` and post-commit tiles hook runs.
 - After commit: verify `git show HEAD:YEAR/NN-name/N.in | head -c 9` is `\0GITCRYPT`; verify tile PNG + README in `git show --stat HEAD`.
 - Add `.claude/` only if user wants the skill committed.
+
+## Swift days
+
+Same steps, with these instead of the Go ones:
+
+| Step | Swift |
+|---|---|
+| Run example / real (2) | `../../runswift.sh N.swift` / `../../runswift.sh N.swift -r` in day dir |
+| Cleanup (3) | debug prints are `print(...)`; unused template alias is `typealias Mat = Matrix<String>` |
+| Answer comments (4) | after `first()` and after `second()` (before `@main`) |
+| Test (5) | `swift utils-swift/gen/gentest.swift YEAR DD EX1 EX2 REAL1 REAL2` → `NN_test.swift`; no `gofmt` needed |
+| Timings (9) | `./testswift.sh YEAR/NN-x` |
+| Commit (10) | also `git add Package.swift` (its file list changes with each day) |
 
 ## Report format (keep it this short)
 
