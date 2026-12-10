@@ -8,10 +8,10 @@ Hello and welcome! In this repo I gather all my solutions to all the AoC edition
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  Advent of Code - 209/568 ⭐
+  Advent of Code - 210/570 ⭐
 </h1>
 <h1 align="center">
-  2026 - 10 ⭐ - Go
+  2026 - 11 ⭐ - Go
 </h1>
 <a href="2026/01-things/01_test.go">
   <img src=".aoc_tiles/tiles/2026/01.png" width="161px">
@@ -33,6 +33,15 @@ Hello and welcome! In this repo I gather all my solutions to all the AoC edition
 </a>
 <a href="2026/07-shovel-finding/07_test.go">
   <img src=".aoc_tiles/tiles/2026/07.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2026/08.png" width="161px">
+</a>
+<a href="None">
+  <img src=".aoc_tiles/tiles/2026/09.png" width="161px">
+</a>
+<a href="2026/10-robot-sync/10.go">
+  <img src=".aoc_tiles/tiles/2026/10.png" width="161px">
 </a>
 <h1 align="center">
   2025 - 24 ⭐ - 

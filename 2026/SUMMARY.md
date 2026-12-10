@@ -9,6 +9,6 @@
 | 07  | SHOVEL finding           | >24h        | graph, dfs, equation system, z3        | medium          | yes, with z3 |
 | 08  |                          |             |                                        |                 |              |
 | 09  |                          |             |                                        |                 |              |
-| 10  |                          |             |                                        |                 |              |
+| 10  | robot sync               | p1 40 min   | matrix, dijkstra                       | p1 easy         |              |
 | 11  |                          |             |                                        |                 |              |
 | 12  |                          |             |                                        |                 |              |
